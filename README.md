@@ -1,3 +1,21 @@
-{"schemaVersion":1,"id":"Andre Client","version":"1.0.0","entrypoints":{"main":["net.java.h"]}}
-{"compatibleMinecraftVersions":"*","namespace":"fullbright","displayName":"Full Bright","uuid":"53bedd23-02b4-4265-af05-786bb49624cd","name":"Full Bright","mainClass":"net.java.s","description":"Allows you to change the brightness of the game to full bright","version":1,"author":"L3nnart_","category":4,"icon":"https://dl.lennartloesche.de/fullbright/logo.png","meta":[]}
-{"uuid":"74b5ddc5-d6b9-4e68-9d1e-d55766c6b282","name":"Full Bright","mainClass":"net.java.r","description":"Allows you to change the brightness of the game to full bright","version":1,"author":"L3nnart_","category":4,"icon":"https://dl.lennartloesche.de/fullbright/logo.png"}
+
+package com.andre.client;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+
+public class AndreClientClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        HudElementRegistry.addLast(
+            Identifier.fromNamespaceAndPath("andre-client", "fps"),
+            (graphics, delta) -> {
+                Minecraft mc = Minecraft.getInstance();
+                String texto = "Andre Client | FPS: " + mc.getFps();
+                graphics.text(mc.font, texto, 5, 5, 0xFF55FFFF);
+            }
+        );
+    }
+}
